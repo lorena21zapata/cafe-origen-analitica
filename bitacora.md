@@ -260,3 +260,13 @@ El reporte funciona correctamente cuando se procesa una cantidad pequeña de ven
 Esto ocurre porque el sistema debe comparar los clientes de diferentes ventas y verificar repetidamente si ya fueron identificados. Por esta razón, procesar una cantidad mucho mayor de registros puede provocar demoras importantes en la generación de los reportes.
 
 En consecuencia, si el negocio continúa aumentando sus ventas, será necesario optimizar este proceso para evitar que los tiempos de espera afecten la consulta y el análisis de la información.
+
+Característica	Cadena	Una pasada
+Recorridos	        4	1
+Arreglos nuevos	    3	0
+Tiempo	            O(n)	O(n)
+Espacio	            O(n)	O(1)
+
+La complejidad espacial de las funciones depende de las estructuras adicionales que crean durante su ejecución. Las funciones que utilizan únicamente variables acumuladoras, como `totalVendido`, `unidadesVendidas` y `ventasDelDia`, tienen complejidad espacial O(1). En cambio, las funciones que agrupan información mediante objetos o generan nuevos arreglos, como `totalPorCiudad`, `unidadesPorProducto` y `topProductosPorValor`, pueden requerir memoria proporcional a la cantidad de datos distintos, por lo que se clasifican como O(n) en el peor caso.
+
+La función `totalCiudadUnaPasada` utiliza menos memoria que `totalCiudadCadena`, porque realiza el cálculo con un solo recorrido y no necesita crear arreglos intermedios.
