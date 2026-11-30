@@ -239,9 +239,12 @@ function clientesRecurrentes(ventas) {
 function clientesRecurrentesSet(ventas){
     const vistos = new Set();
     const recurrentes = new Set();
-    for (const v of ventas){
-        if (vistos.has(v.cliente)) recurrentes.add(v.cliente);
-        else vistos.add(v.cliente);
+    for (const venta of ventas){
+        if (vistos.has(venta.cliente)) {
+            recurrentes.add(venta.cliente);}
+        else {
+            vistos.add(venta.cliente)
+        ;}
     }
     return [... recurrentes]
 
@@ -275,7 +278,29 @@ function totalCiudadUnaPasada(ventas, ciudad) {
 
     return total;
 }
+function comprasPorCliente(ventas) {
+    const compras = new Map();
 
+    for (const venta of ventas) {
+        const cliente = venta.cliente;
+
+        if (compras.has(cliente)) {
+            compras.set(cliente, compras.get(cliente) + 1);
+        } else {
+            compras.set(cliente, 1);
+        }
+    }
+
+    const recurrentes = [];
+
+    for (const [cliente, cantidad] of compras) {
+        if (cantidad > 1) {
+            recurrentes.push(cliente);
+        }
+    }
+
+    return recurrentes;
+}
 
 module.exports = {
     valorVenta,
@@ -298,5 +323,6 @@ module.exports = {
     clientesRecurrentes,
     totalCiudadUnaPasada,
     totalCiudadCadena,
-
+    clientesRecurrentesSet,
+    comprasPorCliente,
 };

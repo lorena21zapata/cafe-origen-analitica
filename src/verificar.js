@@ -1,6 +1,9 @@
 const ventas = require("./datos");
 const analitica = require("./analitica");
-
+const {
+  clientesRecurrentes,
+  clientesRecurrentesSet,
+} = require("./analitica");
 
 function comparar (nombreIndicador, resulCiclo, resulMetodo){
   const sonIguales = JSON.stringify (resulCiclo) === JSON.stringify (resulMetodo);
@@ -26,3 +29,11 @@ comparar(
   analitica.ventasPorCiudad(ventas, "Medellín"),
   analitica.ventasPorCiudadM(ventas,  "Medellín")
 )
+
+
+const original = clientesRecurrentes(ventas);
+const conSet = clientesRecurrentesSet(ventas);
+
+console.log("Original:", original);
+console.log("Con Set:", conSet);
+console.log("¿Coinciden?", JSON.stringify([...original].sort()) === JSON.stringify([...conSet].sort()));
