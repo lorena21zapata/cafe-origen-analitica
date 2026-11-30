@@ -1,5 +1,7 @@
 const analitica = require("./analitica");
 const {generarVentas} = require("./generador");
+const {catalogo} = require("./catalogo.js");
+const { ventas, ventasDiarias } = require("./datos.js");
 const {
     totalVendidoInstrumentado,
     ventaMayorInstrumentada,
@@ -10,10 +12,17 @@ const {
     totalCiudadCadena,
     clientesRecurrentesSet,
     comprasPorCliente,
+    comboRegalo,
+    comboRegaloOptimizado,
+    productoEstrellaPorCiudad,
+    primerClienteUnico,
+    mejorSemanaBruta,
+    mejorSemana,
+    parMasCercano,
 } = require("./analitica");
-const ventas = require("./datos.js")
 
 
+/*
 const contadorTotal = { operaciones: 0 };
 const contadorMayor = { operaciones: 0 };
 const contadorPorCiudad = { operaciones: 0 };
@@ -52,16 +61,16 @@ for (const n of muestra) {
     primeraVenta: contadorPrimera.operaciones,
 });
 } */
-
+/*
 
 const arregloPrueba = generarVentas(16000);
 
-/*
+
 console.time("prueba-1000");
 clientesRecurrentes(arregloPrueba);
 console.timeEnd("prueba-1000");
 */
-
+/*
 
 const cantidades = [1000, 2000, 4000, 8000, 16000];
 
@@ -104,7 +113,7 @@ console.log("Map:", JSON.stringify(ordenar(original)) === JSON.stringify(ordenar
 
 
 const cantidadesPlus = [1000, 10000, 100000];
-
+*/
 /* for (const n of cantidadesPlus) {
     const ventasPrueba = generarVentas(n);
 
@@ -120,7 +129,7 @@ const cantidadesPlus = [1000, 10000, 100000];
     comprasPorCliente(ventasPrueba);
     console.timeEnd(`Map-${n}`);
 } */
-
+/*
 const ventas100k = generarVentas(100000);
 
 console.time("Set-100000");
@@ -130,3 +139,68 @@ console.timeEnd("Set-100000");
 console.time("Map-100000");
 comprasPorCliente(ventas100k);
 console.timeEnd("Map-100000");
+*/
+console.log("Prueba de comboRegalo:");
+
+console.log("Presupuesto 87000:", comboRegalo(catalogo, 87000));
+console.log("Presupuesto 61000:", comboRegalo(catalogo, 61000));
+console.log("Presupuesto 50000:", comboRegalo(catalogo, 50000));
+
+
+console.log(comboRegaloOptimizado(catalogo, 87000));
+console.log(comboRegaloOptimizado(catalogo, 61000));
+console.log(comboRegaloOptimizado(catalogo, 50000));
+
+console.log("PRODUCTO ESTRELLA POR CIUDAD");
+console.log(productoEstrellaPorCiudad(ventas));
+
+console.log(productoEstrellaPorCiudad([]));
+
+console.log("PRIMER CLIENTE ÚNICO");
+console.log(primerClienteUnico(ventas));
+console.log(primerClienteUnico([]));
+
+console.log("MEJOR SEMANA - FUERZA BRUTA");
+console.log(mejorSemanaBruta(ventasDiarias, 7));
+
+console.log("MEJOR SEMANA - VENTANA DESLIZANTE");
+console.log(mejorSemana(ventasDiarias, 7));
+
+console.log("CASO BORDE");
+console.log(mejorSemana(ventasDiarias, 31));
+
+const diasGenerados = Array.from(
+    { length: 100000 },
+    () => Math.floor(Math.random() * 1000) + 1
+);
+
+console.time("Fuerza bruta - 100000");
+
+const resultadoBruto = mejorSemanaBruta(diasGenerados, 7);
+
+console.timeEnd("Fuerza bruta - 100000");
+
+console.time("Ventana deslizante - 100000");
+
+const resultadoOptimizado = mejorSemana(diasGenerados, 7);
+
+console.timeEnd("Ventana deslizante - 100000");
+
+console.log("Resultado fuerza bruta:", resultadoBruto);
+console.log("Resultado optimizado:", resultadoOptimizado);
+
+console.log(
+    "¿Los resultados coinciden?",
+    JSON.stringify(resultadoBruto) === JSON.stringify(resultadoOptimizado)
+);
+
+console.log("\n--- PAR MÁS CERCANO ---");
+
+console.log("Presupuesto 100.000:");
+console.log(parMasCercano(catalogo, 100000));
+
+console.log("Presupuesto 140.000:");
+console.log(parMasCercano(catalogo, 140000));
+
+console.log("Presupuesto 40.000:");
+console.log(parMasCercano(catalogo, 40000));
