@@ -1,5 +1,3 @@
-const { ventas, ventasDiarias } = require("./datos.js");
-const {catalogo} = require("./catalogo");
 const valorVenta = (venta) => venta.cantidad * venta.precio; 
 
 

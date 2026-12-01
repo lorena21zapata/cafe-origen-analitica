@@ -29,6 +29,33 @@ Funciones de complejidad temporal lineal — O(n)
 Función de mayor complejidad temporal — O(n²)
 - clientesRecurrentes(ventas): identifica los clientes que aparecen en más de una venta. Su complejidad temporal es O(n²), debido a los ciclos anidados que comparan los registros entre sí. Además, utiliza includes() para comprobar si un cliente ya fue agregado, lo que implica búsquedas adicionales dentro del arreglo de clientes recurrentes. Su complejidad espacial es O(n), porque almacena los identificadores de los clientes encontrados.
 
+Funciones optimizadas para identificar clientes recurrentes — O(n)
+
+- `clientesRecurrentesSet(ventas)`: identifica los clientes que aparecen en más de una venta utilizando las estructuras Set. Su complejidad temporal es O(n), porque recorre las ventas una sola vez y realiza búsquedas e inserciones con costo promedio O(1). Su complejidad espacial es O(n), porque almacena los clientes visitados y los recurrentes.
+
+- `comprasPorCliente(ventas)`: cuenta cuántas compras realiza cada cliente utilizando un Map y posteriormente identifica aquellos que aparecen más de una vez. Su complejidad temporal es O(n), porque realiza dos recorridos sobre estructuras cuyo tamaño depende del número de clientes. Su complejidad espacial es O(n), porque almacena las frecuencias de compra.
+
+Funciones para encontrar combinaciones de productos
+
+- `comboRegalo(catalogo, valor)`: busca dos productos cuyos precios sumen exactamente el valor indicado mediante dos ciclos anidados. Su complejidad temporal es O(n²), porque compara los posibles pares de productos. Su complejidad espacial es O(1), porque no crea estructuras adicionales que crezcan con el catálogo.
+
+- `comboRegaloOptimizado(catalogo, valor)`: encuentra dos productos que sumen el valor indicado utilizando un Map para almacenar los precios ya recorridos y buscar el complemento necesario. Su complejidad temporal es O(n), porque recorre el catálogo una sola vez y realiza búsquedas con costo promedio O(1). Su complejidad espacial es O(n), porque almacena los productos visitados.
+
+Funciones de análisis por ciudad y clientes únicos — O(n)
+
+- `productoEstrellaPorCiudad(ventas)`: identifica el producto con mayor número de apariciones en cada ciudad utilizando estructuras Map para agrupar y contar los productos. Su complejidad temporal es O(n), porque procesa las ventas y posteriormente recorre los productos agrupados. Su complejidad espacial es O(n), porque almacena las ciudades y sus frecuencias de productos.
+
+- `primerClienteUnico(ventas)`: identifica el primer cliente que aparece exactamente una vez en el historial de ventas. Utiliza un Map para contar las apariciones y después recorre nuevamente las ventas para encontrar el primer cliente único. Su complejidad temporal es O(n) y su complejidad espacial es O(n), debido al almacenamiento de las frecuencias de los clientes.
+
+Funciones de análisis de períodos — O(n × k) y O(n)
+
+- `mejorSemanaBruta(dias, k)`: calcula la suma de cada bloque de k días desde cero para encontrar el período con mayores ventas. Su complejidad temporal es O(n × k), porque vuelve a sumar cada bloque. Su complejidad espacial es O(1), porque utiliza únicamente acumuladores.
+
+- `mejorSemana(dias, k)`: encuentra el período de k días con mayores ventas utilizando la técnica de ventana deslizante. Calcula la primera suma y después actualiza el resultado agregando el nuevo día y restando el día que sale de la ventana. Su complejidad temporal es O(n), porque recorre los días una sola vez, y su complejidad espacial es O(1), porque utiliza variables de control y acumuladores.
+
+Función de búsqueda de pares con dos punteros
+
+- `parMasCercano(catalogo, presupuesto)`: busca el par de productos cuyo precio combinado se acerque lo máximo posible al presupuesto sin superarlo. Primero ordena una copia del catálogo por precio y después utiliza dos punteros para encontrar la combinación. Su complejidad temporal es O(n log n), debido a la ordenación, y su complejidad espacial es O(n), porque crea una copia del catálogo ordenada.
 Proyección
 Clientes recurrentes: 
 Teniendo en cuenta que el resultado fue 2.679 segundos
@@ -71,3 +98,21 @@ Una posible estrategia sería:
 3. Cuando un cliente vuelva a aparecer, identificarlo como recurrente.
 4. Almacenar los clientes recurrentes en otra estructura para evitar duplicados.
 5. Devolver el conjunto de clientes recurrentes como resultado.
+
+Comparación de rendimiento: v0.1 vs. v1.0
+
+Se midió el tiempo total de ejecución de ambas versiones utilizando datos generados con 10.000 y 100.000 registros. Las mediciones se realizaron con PowerShell mediante `Measure-Command`.
+
+| Cantidad de ventas | v0.1 | v1.0 |
+|---:|---:|---:|
+| 10.000 | 304,60 ms | 273,15 ms |
+| 100.000 | 563,11 ms | 819,70 ms |
+
+Análisis
+
+Con 10.000 registros, la versión 1.0 presentó un tiempo de ejecución menor que la versión 0.1. Con 100.000 registros, la versión 1.0 tardó más.
+
+Esta diferencia se explica, en parte, porque la versión 1.0 incorpora nuevas funcionalidades y realiza más operaciones de análisis. Por lo tanto, los tiempos representan reportes con alcances funcionales distintos y no una comparación aislada de los algoritmos.
+
+La versión 1.0 procesó 100.000 ventas en aproximadamente 0,82 segundos, cumpliendo el requisito de ejecución inferior a cinco segundos.
+Conclusión: Café Origen v1.0 amplía las capacidades analíticas del sistema y mantiene un tiempo de ejecución inferior al límite establecido para el volumen de prueba de 100.000 registros.

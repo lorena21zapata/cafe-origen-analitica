@@ -18,7 +18,7 @@ function azarEntre(min, max) {
 function generarVentas(n) {
     const ventas = [];
     const maxCliente=Math.max(1, Math.floor(n/3));  //floor(n/3) redonde la division hacia abajo, y Math.max asegura que alla al menos 1
-    for (i=1; i<=n; i++) {
+    for (let i=1; i<=n; i++) {
         const item = CATALOGO[azarEntre(0, CATALOGO.length - 1)];
         const ciudad= CIUDADES[azarEntre(0, CIUDADES.length - 1)];
         const numClientes= azarEntre(1, maxCliente);
